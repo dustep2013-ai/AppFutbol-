@@ -1,6 +1,6 @@
 name: Actualizar
 on:
-  schedule: [{cron: '17 5,17 * * *'}]
+  schedule: [{cron: '17 */6 * * *'}]
   workflow_dispatch:
   push: {branches: [main]}
 permissions: {contents: write, pages: write, id-token: write}
@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: node actualizar.mjs
+        env: {FD_TOKEN: '${{ secrets.FD_TOKEN }}'}
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
